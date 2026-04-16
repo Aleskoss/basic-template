@@ -6,8 +6,9 @@
   "scripts": {
     "build": "webpack --config webpack.prod.js",
     "dev": "webpack serve --config webpack.dev.js",
-    "deploy": "git subtree push --prefix dist origin gh-pages",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "predeploy": "git add dist -f && git commit -m 'Deployment commit'",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy": "git checkout gh-pages || git checkout -b gh-pages && git merge main --no-edit && npm run predeploy && npm run deploy"
   },
   "repository": {
     "type": "git",
