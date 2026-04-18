@@ -1,25 +1,6 @@
-import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
+import common from "./webpack.common.js";
+import { merge } from "webpack-merge";
 
-export default {
+export default merge(common, {
   mode: "production",
-  entry: "./src/scripts/script.js",
-  output: {
-    filename: "main.js",
-    path: path.resolve(import.meta.dirname, "dist"),
-    clean: true,
-  },
-  plugins: [new HtmlWebpackPlugin({ template: "./src/index.html" })],
-  module: {
-    rules: [
-      {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
-      },
-      {
-        test: /\.(jpg|jpeg|png|svg|gif|woff|woff2)$/i,
-        type: "asset/resource",
-      },
-    ],
-  },
-};
+});
