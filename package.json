@@ -23,6 +23,7 @@
   "homepage": "https://github.com/Aleskoss/basic-template#readme",
   "devDependencies": {
     "css-loader": "^7.1.4",
+    "css-minimizer-webpack-plugin": "^8.0.0",
     "html-webpack-plugin": "^5.6.6",
     "style-loader": "^4.0.0",
     "webpack": "^5.106.1",
